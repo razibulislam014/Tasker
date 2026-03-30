@@ -37,6 +37,8 @@ function App() {
             key={task.id}
             deleteTask={deleteTask}
             statusUpdate={updateStatus}
+            setTasks={setTasks}
+            tasks={tasks}
           />
         ))}
       </TaskList>
