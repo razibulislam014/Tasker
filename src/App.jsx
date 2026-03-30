@@ -9,17 +9,40 @@ import TaskList from "./components/TaskList";
 
 function App() {
   const [tasks, setTasks] = useState([]);
-  console.log(tasks);
+
+  function updateStatus(id) {
+    setTasks(
+      tasks.map((task) =>
+        task.id === id ? { ...task, isComplete: !task.isComplete } : task,
+      ),
+    );
+  }
+
+  function deleteTask(id) {
+    setTasks(tasks.filter((task) => task.id !== id));
+  }
+
+  function clearCompleted() {
+    setTasks(tasks.filter((task) => !task.isComplete));
+  }
 
   return (
     <Container>
       <Header />
       <Form tasks={tasks} setTasks={setTasks} />
       <TaskList>
-        <Task />
+        {tasks.map((task) => (
+          <Task
+            task={task}
+            key={task.id}
+            deleteTask={deleteTask}
+            statusUpdate={updateStatus}
+          />
+        ))}
       </TaskList>
-      <EmptyState />
-      <Footer />
+      {tasks.length === 0 && <EmptyState />}
+
+      <Footer tasks={tasks} clearCompleted={clearCompleted} />
     </Container>
   );
 }
